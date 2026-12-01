@@ -1,64 +1,60 @@
-ï»¿# ê°Å¸Å½Â¬ video-demonstrativo
+[![arckhe-video-demonstrativo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-video-demonstrativo/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# 🎬 video-demonstrativo
 
+Skill do Claude Code que gera **vídeos de demonstração (walkthrough) de uma aplicação web a partir do link do app**.
 
-Skill do Claude Code que gera **vêÂ­deos de demonstraêÂ§êÂ£o (walkthrough) de uma aplicaêÂ§êÂ£o web a partir do link do app**.
+Você dá a URL. O Claude Code navega o app **de verdade** com um navegador automatizado, captura as **telas reais** passo a passo e monta um vídeo narrado em PT-BR com **moldura de navegador, cursor animado, destaque/zoom** e a CTA do ARCKHÉ AI. Tudo na máquina — **sem chave de API**.
 
-VocêÂª dêÂ¡ a URL. O Claude Code navega o app **de verdade** com um navegador automatizado, captura as **telas reais** passo a passo e monta um vêÂ­deo narrado em PT-BR com **moldura de navegador, cursor animado, destaque/zoom** e a CTA do ARCKHÉ AI. Tudo na mêÂ¡quina ê¢â¬â **sem chave de API**.
-
-- ê°Å¸ââ **Guia de uso:** https://linnoff88-dev.github.io/arckhe-/guia/
-- ê°Å¸Å½â **Curso completo** (3 trilhas, 10 mêÂ³dulos): https://linnoff88-dev.github.io/arckhe-/
+- 📄 **Guia de uso:** https://linnoff88-dev.github.io/arckhe-video-demonstrativo/guia/
+- 🎓 **Curso completo** (3 trilhas, 10 módulos): https://linnoff88-dev.github.io/arckhe-video-demonstrativo/skill-video-demonstrativo/
 
 Diferente da skill `video-explicativo` (que explica um conceito com motion graphics): esta **mostra um app real sendo usado**.
 
-## PrincêÂ­pio: capturar antes, animar depois
+## Princípio: capturar antes, animar depois
 
-O render do HyperFrames êÂ© determinêÂ­stico (sem rede durante a renderizaêÂ§êÂ£o), entêÂ£o o site nunca êÂ© carregado ao vivo dentro do vêÂ­deo: capturam-se os screenshots reais antes e anima-se por cima. O **viewport fixo da captura** vira o espaêÂ§o de coordenadas onde o cursor mira ê¢â¬â o alvo êÂ© a **bounding box real** (`getBoundingClientRect`), nêÂ£o o olho.
+O render do HyperFrames é determinístico (sem rede durante a renderização), então o site nunca é carregado ao vivo dentro do vídeo: capturam-se os screenshots reais antes e anima-se por cima. O **viewport fixo da captura** vira o espaço de coordenadas onde o cursor mira — o alvo é a **bounding box real** (`getBoundingClientRect`), não o olho.
 
 ## Stack
 
-`agent-browser` (Playwright) para captura êÂ· **HyperFrames** (HTMLê¢â âMP4) para o render êÂ· **TTS Kokoro** local (voz `pf_dora`, PT-BR) para a narraêÂ§êÂ£o êÂ· FFmpeg/ffprobe êÂ· Node 22+.
+`agent-browser` (Playwright) para captura · **HyperFrames** (HTML→MP4) para o render · **TTS Kokoro** local (voz `pf_dora`, PT-BR) para a narração · FFmpeg/ffprobe · Node 22+.
 
 ## Fluxo (8 etapas)
 
-1. **Roteiro** ê¢â¬â `STEPS.md`: 5ê¢â¬â8 passos + CTA (ê¢â°Ë35ê¢â¬â50s), 1 frase de narraêÂ§êÂ£o por passo.
-2. **RevisêÂ£o de texto** ê¢â¬â cada frase em duas formas: *tela* (PT-BR acentuado, botêÂµes do app na grafia original) e *fala* (nêÂºmeros expandidos, inglêÂªs foneticamente).
-3. **Captura** ê¢â¬â `capture.mjs` + `actions.json` ê¢â â `assets/shots/*.png` + `steps.json`.
-4. **Projeto** ê¢â¬â `cd ~/projetos/output && npx hyperframes init <nome> --example blank --non-interactive`.
-5. **NarraêÂ§êÂ£o** ê¢â¬â `narration-template.sh` ê¢â â `assets/txt/sN.txt` + `assets/audio/sN.wav` (Kokoro).
-6. **ComposiêÂ§êÂ£o** ê¢â¬â `composition-template.mjs` como `build-demo.mjs` ê¢â â `index.html` (16:9).
-7. **Validar** ê¢â¬â `npx hyperframes lint` êÂ· `npx hyperframes inspect --samples 14`.
-8. **Render** ê¢â¬â draft para conferir frames, depois `--quality high --fps 30`.
+1. **Roteiro** — `STEPS.md`: 5–8 passos + CTA (≈35–50s), 1 frase de narração por passo.
+2. **Revisão de texto** — cada frase em duas formas: *tela* (PT-BR acentuado, botões do app na grafia original) e *fala* (números expandidos, inglês foneticamente).
+3. **Captura** — `capture.mjs` + `actions.json` → `assets/shots/*.png` + `steps.json`.
+4. **Projeto** — `cd ~/projetos/output && npx hyperframes init <nome> --example blank --non-interactive`.
+5. **Narração** — `narration-template.sh` → `assets/txt/sN.txt` + `assets/audio/sN.wav` (Kokoro).
+6. **Composição** — `composition-template.mjs` como `build-demo.mjs` → `index.html` (16:9).
+7. **Validar** — `npx hyperframes lint` · `npx hyperframes inspect --samples 14`.
+8. **Render** — draft para conferir frames, depois `--quality high --fps 30`.
 
 ## Estrutura
 
 ```
 skills/arckhe-video-demonstrativo/
   SKILL.md                        # a skill: fluxo, regras de ouro, limites
-  CHANGELOG.md                    # histêÂ³rico (v1.yy.xxx)
+  CHANGELOG.md                    # histórico (v1.yy.xxx)
   references/
     pipeline.md                   # pipeline detalhado, etapa a etapa
-    house-style.md                # paleta e tipografia (dark premium êÂ¢mbar)
+    house-style.md                # paleta e tipografia (dark premium âmbar)
     cursor-and-chrome.md          # como o cursor, a moldura e o zoom funcionam
-    revisao-texto.md              # checklist de acentuaêÂ§êÂ£o + lêÂ©xico inglêÂªsê¢â âPT
+    revisao-texto.md              # checklist de acentuação + léxico inglês→PT
     gotchas.md                    # armadilhas do HyperFrames
   scripts/
     capture.mjs                   # dirige o agent-browser; emite shots + steps.json
-    composition-template.mjs      # lêÂª steps.json, mede WAVs, gera o index.html
+    composition-template.mjs      # lê steps.json, mede WAVs, gera o index.html
     narration-template.sh         # gera os textos e os WAVs no Kokoro
     fetch-fonts.mjs               # baixa as fontes (alternativa ao assets/fonts/)
     actions.example.json          # exemplo de entrada da captura
-    steps.example.json            # exemplo da saêÂ­da da captura
+    steps.example.json            # exemplo da saída da captura
   assets/fonts/                   # Sora, Inter, JetBrains Mono (subset latin) + fonts.css
 guia/                             # esta landing + guia de uso (GitHub Pages)
-capa/                             # capa oficial do catêÂ¡logo
+capa/                             # capa oficial do catálogo
 ```
 
-A skill êÂ© **auto-contida**: jêÂ¡ traz as fontes e nêÂ£o depende de nenhum outro projeto.
+A skill é **auto-contida**: já traz as fontes e não depende de nenhum outro projeto.
 
 ## Instalar
 
@@ -66,22 +62,15 @@ A skill êÂ© **auto-contida**: jêÂ¡ traz as fontes e nêÂ£o depende
 cp -r skills/video-demonstrativo ~/.claude/skills/
 ```
 
-PrêÂ©-requisitos: Node 22+, FFmpeg, `npx hyperframes browser ensure`, `pip install kokoro-onnx soundfile`, `agent-browser` no PATH e o app-alvo no ar.
+Pré-requisitos: Node 22+, FFmpeg, `npx hyperframes browser ensure`, `pip install kokoro-onnx soundfile`, `agent-browser` no PATH e o app-alvo no ar.
 
 ## Limites conhecidos
 
-- Estado dinêÂ¢mico (animaêÂ§êÂµes, vêÂ­deo, dados ao vivo) vira **print estêÂ¡tico**.
-- App com login precisa de **credenciais de teste** (ou capture sêÂ³ telas pêÂºblicas).
-- Formato natural êÂ© **16:9** ê¢â¬â telas de app sêÂ£o landscape.
-- Voz do Kokoro êÂ© boa, mas sem atuaêÂ§êÂ£o; e o agente nêÂ£o escuta o êÂ¡udio ê¢â¬â o usuêÂ¡rio valida.
+- Estado dinâmico (animações, vídeo, dados ao vivo) vira **print estático**.
+- App com login precisa de **credenciais de teste** (ou capture só telas públicas).
+- Formato natural é **16:9** — telas de app são landscape.
+- Voz do Kokoro é boa, mas sem atuação; e o agente não escuta o áudio — o usuário valida.
 
 ---
 
-ConteêÂºdo do [ARCKHÉ AI](https://ARCKHÉ AI).
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+Conteúdo do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-video-demonstrativo).
