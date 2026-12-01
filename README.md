@@ -1,8 +1,8 @@
 ï»¿# ê°Å¸Å½Â¬ video-demonstrativo
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -37,7 +37,7 @@ O render do HyperFrames êÂ© determinêÂ­stico (sem rede durante a rende
 ## Estrutura
 
 ```
-skills/video-demonstrativo/
+skills/arckhe-video-demonstrativo/
   SKILL.md                        # a skill: fluxo, regras de ouro, limites
   CHANGELOG.md                    # histêÂ³rico (v1.yy.xxx)
   references/
@@ -82,6 +82,6 @@ ConteêÂºdo do [ARCKHÉ AI](https://ARCKHÉ AI).
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

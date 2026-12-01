@@ -91,7 +91,8 @@
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
 </style>
-<link href="https://linnoff88-dev.github.io/arckhe-/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/es/" hreflang="es" rel="alternate"/></head>
+<link href="https://linnoff88-dev.github.io/arckhe-/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/es/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
 <body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <nav><div class="wrap">
 <a class="brand" href="#top"><span class="emoji">🎬</span> video-demonstrativo</a>
@@ -169,7 +170,7 @@
 <div class="card"><h3>agent-browser no PATH</h3><p>Skill de navegaçêo (Playwright) que executa as ações e tira os screenshots reais.</p><pre><span class="k">agent-browser set viewport 1280 800</span></pre></div>
 <div class="card"><h3>O app-alvo no ar</h3><p>A URL precisa responder durante a captura — <code>localhost</code> ou público. App com login exige credenciais de teste.</p><pre><span class="c"># ex.: seu app servindo em</span>
 <span class="s">http://localhost:8000/</span></pre></div>
-<div class="card"><h3>A skill instalada</h3><p>Copie <code>skills/video-demonstrativo/</code> deste repo para as suas skills do Claude Code.</p><pre><span class="k">cp -r</span> skills/video-demonstrativo \
+<div class="card"><h3>A skill instalada</h3><p>Copie <code>skills/arckhe-video-demonstrativo/</code> deste repo para as suas skills do Claude Code.</p><pre><span class="k">cp -r</span> skills/video-demonstrativo \
   <span class="s">~/.claude/skills/</span></pre></div>
 </div>
 </div></section>
@@ -222,7 +223,7 @@
 <div class="step"><div class="b">6</div><div>
 <h3>Componha o vídeo</h3>
 <p>Copie <code>scripts/composition-template.mjs</code> como <code>build-demo.mjs</code>. Ele lê o <code>steps.json</code> e mede os WAVs com <code>ffprobe</code> — moldura de navegador, cursor global animado, destaque, zoom no resultado e CTA do ARCKHÉ AI já vêm prontos.</p>
-<pre><span class="k">cp</span> ~/.claude/skills/video-demonstrativo/scripts/composition-template.mjs build-demo.mjs
+<pre><span class="k">cp</span> ~/.claude/skills/arckhe-video-demonstrativo/scripts/composition-template.mjs build-demo.mjs
 <span class="k">node build-demo.mjs</span>   <span class="c"># -&gt; index.html (16:9). Nêo editar à mêo.</span></pre>
 </div></div>
 <div class="step"><div class="b">7</div><div>
@@ -275,7 +276,7 @@
 </div>
 <div class="card" style="margin-top:18px">
 <h3>🎓 Quer o curso completo?</h3>
-<p>Existe um curso ARCKHÉ AI sobre esta skill — 3 trilhas, 10 módulos, do princípio "capturar antes, animar depois" até o render final: <a href="https://linnoff88-dev.github.io/arckhe-/" rel="noopener" target="_blank">linnoff88-dev.github.io/arckhe-skill-video-demonstrativo</a>.</p>
+<p>Existe um curso ARCKHÉ AI sobre esta skill — 3 trilhas, 10 módulos, do princípio "capturar antes, animar depois" até o render final: <a href="https://linnoff88-dev.github.io/arckhe-/" rel="noopener" target="_blank">https://linnoff88-dev.github.io/arckhe-skill-video-demonstrativo</a>.</p>
 </div>
 </div></section>
 <section id="limites"><div class="wrap">
@@ -292,7 +293,7 @@
 <section id="roadmap"><div class="wrap">
 <span class="chip">Roadmap</span>
 <h2>De onde veio e pra onde vai</h2>
-<p class="sub">Versionamento <code>v1.yy.xxx</code> — <code>yy</code> = recurso, <code>xxx</code> = correçêo. Histórico completo no <a href="https://github.com/linnoff88-dev/video-demonstrativo/blob/main/skills/video-demonstrativo/CHANGELOG.md" rel="noopener" target="_blank">CHANGELOG</a>.</p>
+<p class="sub">Versionamento <code>v1.yy.xxx</code> — <code>yy</code> = recurso, <code>xxx</code> = correçêo. Histórico completo no <a href="https://github.com/linnoff88-dev/arckhe-video-demonstrativo/blob/main/skills/arckhe-video-demonstrativo/CHANGELOG.md" rel="noopener" target="_blank">CHANGELOG</a>.</p>
 <div class="phase"><div class="tag">1.0.0</div><div class="d"><strong>Release inicial</strong><span>Walkthrough narrado de app web: captura real com <code>agent-browser</code> + HyperFrames + TTS Kokoro, sem chave de API. Moldura de navegador, cursor global mirando a bounding box real, destaque/zoom e CTA do ARCKHÉ AI. Princípio "capturar antes, animar depois". Saída única em <code>~/projetos/output/&lt;nome&gt;/</code>, sem cauda muda (<code>ambientRepeat</code>).</span></div></div>
 <div class="phase"><div class="tag">1.1.0 · atual</div><div class="d"><strong>Revisêo de texto + pronúncia de inglês</strong><span>Nova etapa antes de captura e narraçêo, fechando o buraco do texto que ia direto pra tela e pro TTS sem revisêo. Contrato de duas formas por frase (tela vs fala), léxico inglês→PT e a referência <code>revisao-texto.md</code>.</span></div></div>
 <div class="phase"><div class="tag">v3 · futuro</div><div class="d"><strong>Movimento real (gravaçêo de tela)</strong><span>Caminho alternativo já mapeado nos limites: gravar vídeo da tela com <code>agent-browser record</code> em vez de screenshots, pra capturar animações e dados ao vivo. O desafio é a sincronia da narraçêo.</span></div></div>
