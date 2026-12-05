@@ -14,7 +14,7 @@
     },
     {
       "id": "prompt",
-      "do": { "type": "fill", "selector": "textarea", "value": "A majestic chestnut horse galloping along a tropical beach at golden hour, mane flowing, water splashing, cARCKHÉtic, ultra detailed, photorealistic" },
+      "do": { "type": "fill", "selector": "textarea", "value": "A majestic chestnut horse galloping along a tropical beach at golden hour, mane flowing, water splashing, cinematic, ultra detailed, photorealistic" },
       "target": "textarea",
       "caption": "1 · Escreva um prompt detalhado",
       "narration": "Primeiro, escreva um prompt bem detalhado. Aqui: um cavalo castanho galopando numa praia tropical, ao pôr do sol."
