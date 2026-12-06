@@ -1,4 +1,4 @@
-[![arckhe-video-demonstrativo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-video-demonstrativo/)
+[![arckhe-video-demonstrativo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-video-demonstrativo/guia/)
 
 # 🎬 video-demonstrativo
 
@@ -73,4 +73,4 @@ Pré-requisitos: Node 22+, FFmpeg, `npx hyperframes browser ensure`, `pip instal
 
 ---
 
-Conteúdo do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-video-demonstrativo).
+Conteúdo do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-video-demonstrativo/guia/).
